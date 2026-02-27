@@ -1,14 +1,65 @@
-# OSINT Email Intelligence API
+# 🔐 OSINT Email Intelligence API
 
 A secure, scalable, and production-style FastAPI backend that performs automated OSINT-based risk analysis on email addresses to detect phishing, fraud, and suspicious activity.
 
-## Features
+This system replaces manual OSINT checks with an authenticated, programmatic, and high-performance API suitable for integration into modern security workflows.
 
-- **Automated OSINT Checks**: Format validation, disposable email detection, MX record verification, breach lookup (simulated), domain reputation, and suspicious pattern detection.
-- **Risk Scoring Engine**: Aggregates signals and generates a detailed JSON verdict (Low, Medium, or High risk).
-- **Security**: JWT-based authentication for rate-limited endpoints. Admin role-based access control (RBAC).
-- **Async Architecture**: Fully async FastAPI application using SQLAlchemy 2.0 and `aiosqlite`.
-- **Database & Auditing**: Logs requests, signals, and verdicts into a local SQLite database for administration.
+---
+
+## 📌 Problem Statement
+
+Email remains the #1 attack vector for:
+
+- Phishing
+- Account takeover
+- Social engineering
+- Fraudulent registrations
+
+Security teams often rely on multiple OSINT tools manually, which leads to:
+
+- Context switching between tools
+- No automation or API access
+- Inconsistent validation and scoring
+- Poor scalability
+- No authentication or access control
+- Blocking/synchronous architectures
+
+Result:  
+Developers and analysts **cannot easily integrate reliable email intelligence into applications**.
+
+---
+
+## 🎯 Proposed Solution
+
+Build a **Secure OSINT Email Intelligence API** using **FastAPI** that:
+
+- Accepts an email address
+- Runs multiple OSINT checks
+- Aggregates risk signals
+- Generates a standardized risk score
+- Returns a structured verdict
+- Secures endpoints with JWT authentication
+- Enforces rate limiting
+- Uses async processing for high performance
+- Provides OpenAPI auto documentation
+
+---
+
+## 🚀 Features
+
+### Core
+- Email risk analysis endpoint
+- OSINT signal aggregation
+- Risk scoring engine
+- Structured JSON verdict
+
+### Security
+- JWT authentication
+- Role-based access control (Admin/User)
+- Password hashing (bcrypt)
+- Rate limiting middleware
+
+---
 
 ## Installation
 
@@ -69,3 +120,40 @@ A secure, scalable, and production-style FastAPI backend that performs automated
 
 4. **Admin Analytics**:
    Log in as an Admin (e.g., `admin@osint.local`) and use the `/api/v1/admin/stats` and `/api/v1/admin/logs` endpoints to view global usage and aggregated statistics.
+
+---
+
+## 🏗 Architecture
+
+Client → FastAPI → Validation → OSINT Services → Risk Engine → DB → Response
+
+### Layers
+
+- **routers/** → API endpoints
+- **services/** → business logic
+- **models/** → database
+- **schemas/** → validation
+- **core/** → security/config
+- **middleware/** → rate limiting/logging
+
+---
+
+## 🧪 Risk Checks Performed
+
+Examples:
+
+- Email format validation
+- Disposable email detection
+- Domain reputation lookup
+- MX record verification
+- Known breach database match
+- Suspicious pattern detection
+- Blacklist checks
+
+---
+
+### 👨‍💻 Author
+Built as a cybersecurity-focused backend engineering project demonstrating practical OSINT automation and secure API design.
+
+### 📜 License
+MIT License
